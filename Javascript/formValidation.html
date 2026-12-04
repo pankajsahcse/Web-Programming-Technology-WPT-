@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        form {
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        span {
+            display: block;
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+
+    <script>
+
+
+        // Number Validation
+        function validateNumber(id, errId) {
+            let num = document.getElementById(id).value;
+
+            if (num.trim() === '' || isNaN(num)) {
+                document.getElementById(errId).innerHTML = "Invalid Number";
+                return false;
+            } else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+        }
+
+        // TextBox Validation
+        function validateTextBox(id, errId) {
+            let name = document.getElementById(id).value;
+
+            if (name.trim() === "" || !isNaN(name)) {
+                document.getElementById(errId).innerHTML = "Invalid Name";
+                return false;
+            } else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+
+        }
+
+        // Email Validation
+        function validateEmail(id, errId) {
+            let email = document.getElementById(id).value;
+
+            // Regular Expression
+            let pattern = /^.+@.+\..+$/;
+
+            if (!pattern.test(email)) {
+                document.getElementById(errId).innerHTML = "Invalid Email";
+                return false;
+            } else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+        }
+
+        // Password Validation
+        function validatePassword(id, errId) {
+            let password = document.getElementById(id).value;
+
+            if (password.trim() === "" || password.length < 8) {
+                document.getElementById(errId).innerHTML = "Invalid Password and Must be 8 Character";
+                return false;
+            } else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+        }
+
+        function formValidation() {
+
+            let flag1 = validateNumber("num", "numberErr");
+
+            let flag2 = validateTextBox("name", "nameErr");
+
+            let flag3 = validateEmail("email", "emailErr");
+
+            let flag4 = validatePassword("pass", "passErr")
+
+            return flag1 && flag2 && flag3 && flag4;
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+
+
+    <form action="" onsubmit="return formValidation()" novalidate>
+        <h2>Form Validation </h2>
+
+        Number: <input type="text" name="num" id="num"><span style="color: red;" id="numberErr"></span> <br>
+
+        Name: <input type="text" name="name" id="name"><span style="color: red;" id="nameErr"></span> <br>
+
+        Email: <input type="email" name="email" id="email"><span style="color: red;" id="emailErr"></span> <br>
+
+        Password: <input type="password" name="pass" id="pass"><span style="color: red;" id="passErr"></span> <br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</body>
+
+</html>
