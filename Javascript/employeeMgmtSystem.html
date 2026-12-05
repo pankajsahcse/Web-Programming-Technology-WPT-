@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+
+    <script>
+        var emp = [{ id: 1, name: "Shiv", salary: 10000 },
+        { id: 2, name: "Shivam", salary: 20000 },
+        { id: 3, name: "Samay", salary: 30000 }
+        ];
+
+        // Display into table
+
+        function displayData() {
+            var str = " <table border = '2'> <tr> <td>ID</td> <td>Name</td> <td>Salary</td> </tr>"
+
+            for (var obj of emp) {
+                str += `<tr><td>${obj.id} </td> <td>${obj.name}</td> <td> ${obj.salary} </td> </tr>`
+            }
+
+            str += "</table>";
+            document.getElementById("myTableDiv").innerHTML = str;
+        }
+
+    </script>
+
+</head>
+
+<body onload="displayData()">
+
+    <div id="myTableDiv"></div>
+
+</body>
+
+</html>
