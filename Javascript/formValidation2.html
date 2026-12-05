@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation 2</title>
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        form {
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        span {
+            display: block;
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+
+    <script>
+
+
+        function validateRadio(name, errId) {
+
+            let radio = document.getElementsByName(name);
+
+            let flag = false;
+
+            for (let i = 0; i < radio.length; i++) {
+
+                if (radio[i].checked) {
+                    flag = true;
+                    break;
+                }
+            }
+
+            if (!flag) {
+                document.getElementById(errId).innerHTML =
+                    "Please select Gender";
+                return false;
+            }
+            else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+        }
+
+
+
+        function validateCheckbox(name, errId) {
+
+            let checkbox = document.getElementsByName(name);
+
+            let flag = false;
+
+            for (let i = 0; i < checkbox.length; i++) {
+
+                if (checkbox[i].checked) {
+                    flag = true;
+                    break;
+                }
+            }
+
+            if (!flag) {
+                document.getElementById(errId).innerHTML =
+                    "Please select at least one Hobby";
+                return false;
+            }
+            else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+        }
+
+
+        // Select Validation
+        function validateSelect(id, errId) {
+
+            let course = document.getElementById(id).value;
+
+            if (course === "") {
+                document.getElementById(errId).innerHTML =
+                    "Please select Course";
+                return false;
+            }
+            else {
+                document.getElementById(errId).innerHTML = "*";
+                return true;
+            }
+        }
+
+
+
+        function formValidation() {
+
+            let flag1 = validateRadio("gender", "genderErr");
+
+            let flag2 = validateCheckbox("hobby", "hobbyErr");
+
+            let flag3 = validateSelect("course", "courseErr")
+
+            return flag1 && flag2 && flag3;
+
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+
+
+    <form action="" onsubmit="return formValidation()" novalidate>
+        <h2>Form Validation 2 </h2>
+
+        <!-- Gender Radio Button -->
+        Gender:
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <span id="genderErr"></span>
+        <br><br>
+
+        <!-- Hobbies Checkbox -->
+        Hobbies:
+
+        <input type="checkbox" name="hobby" value="Coding"> Coding
+        <input type="checkbox" name="hobby" value="Reading"> Reading
+        <input type="checkbox" name="hobby" value="Travelling"> Travelling
+
+        <span id="hobbyErr"></span>
+        <br><br>
+
+        <!-- Course Dropdown -->
+        Course:
+
+        <select id="course">
+            <option  disabled selected value="">Select Course</option>
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+            <option value="React">React</option>
+        </select>
+
+        <span id="courseErr"></span>
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</body>
+
+</html>
